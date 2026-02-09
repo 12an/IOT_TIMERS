@@ -1,0 +1,56 @@
+<!-- devices/templates/devices/Devices_index.html -->
+
+
+
+<!-- devices/templates/devices/Device_detail.html -->
+
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Vispero Timers{% endblock title %}</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+</head>
+<body class="container">
+{% block page_content %}{% endblock page_content %}
+</body>
+</html>
+
+{% load delete_row_sql %}
+
+
+<p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;">&nbsp;</p>
+<p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;">&nbsp;</p>
+<h1> The "{{ device.Name_ID }}" reseted in the server side</h1>
+<p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;">&nbsp;</p>
+<p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;">&nbsp;</p>
+<div class="row">
+    <div class="col-md-4">
+        <h4>Make sure of:</h4>
+<ul>
+      </li>
+    <li>
+        <p style="line-height:107%;margin-bottom:0in;margin-right:0in;margin-top:0in;"><span style="font-family:Aptos, sans-serif;font-size:11pt;"><span style="font-family:Symbol;" lang="EN-US"></span><span lang="EN-US" dir="ltr">Disconect the device before click "Reset" device.</span></span></p>
+    </li>
+    <li>
+        <p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;"><span style="font-family:Aptos, sans-serif;font-size:11pt;"><span style="font-family:Symbol;" lang="EN-US"></span><span lang="EN-US" dir="ltr">If the device is no phisicaly disconected you have about 5 minute to disconect it. </span></span></p>
+    </li>
+</ul>
+	<p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;">&nbsp;</p>
+	<p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;">&nbsp;</p>
+	<a href="{% url 'Devices_index' %}" onclick = "{% Delete_device device.Name_ID %}"
+        	class="btn btn-secondary">
+        	Monitor Devices
+	</a>
+
+    </div>
+</div>
+
+

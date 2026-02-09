@@ -1,0 +1,24 @@
+fieldset {
+    border:1px solid;
+    width:200px;
+    height:70px;
+    display:table-cell;
+    vertical-align:middle;
+    text-align:center;
+}
+
+legend {
+
+    margin-left:5px;
+}
+
+#visit_return_button{
+    background-color:#9C8C42;
+    border: 2px solid #91782c;
+    color: #FFF;
+    text-align: center;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    border-radius: 4px;
+    padding: 10px;
+}

@@ -1,0 +1,8 @@
+syntax = "proto2";
+
+message Device {
+  required  int32 device_ID = 1;
+  required  int32 hour = 2;
+  required  int32 minute = 3;
+  required  int32 second = 4;
+}

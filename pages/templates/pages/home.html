@@ -1,0 +1,53 @@
+<!-- pages/templates/pages/home.html -->
+
+{% extends "base.html" %}
+
+{% block page_content %}
+<p style="line-height:107%;margin:0in 0in 8pt;text-align:center;">&nbsp;</p>
+<p style="line-height:107%;margin:0in 0in 8pt;text-align:center;">&nbsp;</p>
+<p style="line-height:107%;margin:0in 0in 8pt;text-align:center;"><span style="font-family:Aptos, sans-serif;font-size:48.0pt;"><span style="line-height:107%;" lang="EN-US" dir="ltr"><strong>Vispero Timers</strong></span></span></p>
+<p style="line-height:107%;margin:0in 0in 8pt;text-align:center;">&nbsp;</p>
+<p style="line-height:107%;margin:0in 0in 8pt;"><span style="font-family:Aptos, sans-serif;font-size:11pt;"><span lang="EN-US"></span></span></p>
+<p style="line-height:107%;margin:0in 0in 8pt;"><span style="font-family:Aptos, sans-serif;font-size:11pt;"><span lang="EN-US" dir="ltr">The server aimed at monitoring the connected devices. The display status of a device is based on its internal data and follows the next rules:</span></span></p>
+<p style="line-height:107%;margin:0in 0in 8pt;">&nbsp;</p>
+<p style="line-height:107%;margin:0in 0in 8pt;"><span style="font-family:Aptos, sans-serif;font-size:12.0pt;"><span style="line-height:107%;" lang="EN-US" dir="ltr"><strong>The device:</strong></span></span></p>
+<ul style="padding-left:48px;">
+    <li>
+        <p style="line-height:107%;margin-bottom:0in;margin-right:0in;margin-top:0in;"><span style="font-family:Aptos, sans-serif;font-size:11pt;"><span style="font-family:Symbol;" lang="EN-US"></span><span lang="EN-US" dir="ltr">The device will try to connect in a periodic way if the network is found and meets the signal criteria.</span></span></p>
+    </li>
+    <li>
+        <p style="line-height:107%;margin-bottom:0in;margin-right:0in;margin-top:0in;"><span style="font-family:Aptos, sans-serif;font-size:11pt;"><span style="font-family:Symbol;" lang="EN-US"></span><span lang="EN-US" dir="ltr">The device resets all the internal processes after being powered up.</span></span></p>
+    </li>
+    <li>
+        <p style="line-height:107%;margin-bottom:0in;margin-right:0in;margin-top:0in;"><span style="font-family:Aptos, sans-serif;font-size:11pt;"><span style="font-family:Symbol;" lang="EN-US"></span><span lang="EN-US" dir="ltr">You can debug a device via the USB port by opening a serial communication</span></span></p>
+    </li>
+    <li>
+        <p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;"><span style="font-family:Aptos, sans-serif;font-size:11pt;"><span style="font-family:Symbol;" lang="EN-US"></span><span lang="EN-US" dir="ltr">After being connected to the network, the device will periodically try to connect to the server.</span></span></p>
+    </li>
+</ul>
+<p style="line-height:107%;margin:0in 0in 8pt;">&nbsp;</p>
+<p style="line-height:107%;margin:0in 0in 8pt;"><span style="font-family:Aptos, sans-serif;font-size:12.0pt;"><span style="line-height:107%;" lang="EN-US" dir="ltr"><strong>The server:</strong></span></span></p>
+<ul style="padding-left:48px;">
+    <li>
+        <p style="line-height:107%;margin-bottom:0in;margin-right:0in;margin-top:0in;"><span style="font-family:Aptos, sans-serif;font-size:11pt;"><span style="font-family:Symbol;" lang="EN-US"></span><span lang="EN-US" dir="ltr">If a device is connected, the internal data will be recuperated in a periodic way.</span></span></p>
+    </li>
+    <li>
+        <p style="line-height:107%;margin-bottom:0in;margin-right:0in;margin-top:0in;"><span style="font-family:Aptos, sans-serif;font-size:11pt;"><span style="font-family:Symbol;" lang="EN-US"></span><span lang="EN-US" dir="ltr">If the device is disconnected, it will blink yellow after a certain moment hoping for a re-connection.</span></span></p>
+    </li>
+    <li>
+        <p style="line-height:107%;margin-bottom:0in;margin-right:0in;margin-top:0in;"><span style="font-family:Aptos, sans-serif;font-size:11pt;"><span style="font-family:Symbol;" lang="EN-US"></span><span lang="EN-US" dir="ltr">If a connection isn’t achieved during a certain window of time, it will blink red and then will be locked in this state.</span></span></p>
+    </li>
+    <li>
+        <p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;"><span style="font-family:Aptos, sans-serif;font-size:11pt;"><span style="font-family:Symbol;" lang="EN-US"></span><span lang="EN-US" dir="ltr">A device blinking in red can be reset by the button “restart” and thereafter it will disappear (if the device is not connected). If connected, it will be updated with the internal value of the device.</span></span></p>
+    </li>
+</ul>
+<p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;">&nbsp;</p>
+<p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;">&nbsp;</p>
+<p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;">&nbsp;</p>
+
+<a href="{% url 'Devices_index' %}"
+                   class="btn btn-secondary">
+                    Monitor Devices
+                </a>
+
+{% endblock page_content %}

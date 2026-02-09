@@ -1,0 +1,39 @@
+<!-- devices/templates/devices/Device_detail.html -->
+
+{% extends "base.html" %}
+{% load delete_row_sql %}
+
+{% block page_content %}
+<p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;">&nbsp;</p>
+<p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;">&nbsp;</p>
+<h1>{{ device.Name_ID.str }}</h1>
+<p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;">&nbsp;</p>
+<p style="line-height:107%;margin-bottom:8pt;margin-right:0in;margin-top:0in;">&nbsp;</p>
+<div class="row">
+    <div class="col-md-4">
+        <h4>Running Time:</h4>
+        <p>{{ device.Running_Time|time:"H:i:s" }}</p>
+        <h4>Station:</h4>
+        <p>{{ device.Station }}</p>
+        <h4>Placement description:</h4>
+        <p>{{ device.description_place }}</p>
+        <h4>Status Conection:</h4>
+	{% if device.Status_Conection%}
+        	<p>Device conected</p>
+	{% else %}
+		<p>Device no conected</p>	
+	{% endif %}
+        <h4>Final Result:</h4>
+        <p>{{ device.Satus_Result }}</p>
+	<a href="{% url 'Devices_index' %}"
+        	class="btn btn-secondary">
+        	Monitor Devices
+	</a>
+        <a href="{% url 'Delete_device_instruction' device.Name_ID %}"
+                   class="btn btn-secondary">
+		Reset
+	</a>
+    </div>
+</div>
+{% endblock page_content %}
+
